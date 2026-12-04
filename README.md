@@ -42,16 +42,21 @@ Le QR du pack n’a pas été vérifié comme pointant vers l’URL finale. Rens
 
 ## Déploiement
 
-Le dossier peut être publié tel quel sur **GitHub Pages** ou **Netlify** : aucun build n’est requis. Après publication :
+Le site est déployé sur **Render** comme service web Docker : [brandak.onrender.com](https://brandak.onrender.com). Render construit l’image depuis le `Dockerfile` à la racine et sert le site avec Nginx sur le port `10000`.
 
-1. Remplacez `example.com` dans les balises Open Graph et Twitter de `index.html` par le domaine public et l’adresse de l’image d’aperçu.
-2. Saisissez l’URL publique dans les réglages de la carte et vérifiez le QR depuis un autre appareil.
-3. Vérifiez les liens de contact, le retournement, l’affichage mobile et les réglages de mouvement réduit.
+Pour lancer le conteneur localement :
+
+```sh
+docker build -t brandak .
+docker run --rm -p 10000:10000 brandak
+```
+
+Ouvrez ensuite `http://localhost:10000`. Les nouveaux commits poussés sur `main` sont déployés automatiquement. L’instance gratuite se met en veille après une période d’inactivité ; la première requête suivante peut prendre environ 50 secondes de plus.
 
 ## Avant la remise
 
 - [ ] Remplacer le profil et le portrait de démonstration.
-- [ ] Vérifier la destination du QR et l’aperçu Open Graph personnalisé.
+- [ ] Vérifier la destination du QR et personnaliser l’aperçu Open Graph.
 - [ ] Confirmer que les ressources citées correspondent aux fichiers Brandak réellement utilisés.
 - [ ] Tester clic, Entrée/Espace, liens, tactile, focus et réduction des animations sur la version publiée.
 - [ ] Prendre les captures d’écran uniquement depuis l’application en ligne.
