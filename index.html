@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Une carte de visite numérique interactive, pensée pour le challenge Brandak de la Nuit de l'Info.">
+    <title>Carte numérique interactive — Brandak · Nuit de l’Info</title>
+
+    <!-- Remplacer example.com et l'image par leurs URL publiques avant le partage. -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Une carte de visite en mouvement — Brandak">
+    <meta property="og:description" content="Une carte numérique à incliner, retourner et partager.">
+    <meta property="og:url" content="https://example.com/">
+    <meta property="og:image" content="https://example.com/assets/og-image.png">
+    <meta property="og:image:alt" content="Aperçu de la carte profil Brandak">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Une carte de visite en mouvement — Brandak">
+    <meta name="twitter:description" content="Une carte numérique à incliner, retourner et partager.">
+    <meta name="twitter:image" content="https://example.com/assets/og-image.png">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="settings-open">
+    <div class="studio" id="studio">
+    <main class="card-stage" id="cardStage" aria-label="Carte de visite interactive">
+      <div class="card-inner" id="cardInner" style="--flip-angle: 0deg; --tilt-x: 0deg; --tilt-y: 0deg; --glare-x: 50%; --glare-y: 50%;">
+        <article class="card-face card-front" id="cardFront" aria-label="Recto de la carte">
+          <div class="front-banner">
+            <div class="front-brand" aria-label="La Nuit de l’Info">
+              <span class="moon-seal" aria-hidden="true">
+                <svg class="moon-mark" viewBox="0 0 40 40"><path d="M27.8 5.4a14.7 14.7 0 1 0 7.1 23.2A16 16 0 0 1 27.8 5.4Z"/><path class="moon-star" d="m12 8 .9 2.5 2.5.9-2.5.9L12 15l-.9-2.7-2.7-.9 2.7-.9L12 8Zm17 18 .7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"/></svg>
+              </span>
+              <span class="brand-wordmark">LA NUIT DE L’INFO <b>2026</b></span>
+            </div>
+            <span class="banner-index">20e ÉDITION <i aria-hidden="true">·</i> FST</span>
+            <span class="brandak-rocket" aria-hidden="true"></span>
+            <span class="banner-glint" aria-hidden="true"></span>
+          </div>
+
+          <div class="portrait-wrap">
+            <div class="portrait-ring">
+              <div class="portrait-fallback" id="portraitFallback" aria-hidden="true"></div>
+              <img class="portrait-image" id="portraitImage" alt="" hidden>
+            </div>
+          </div>
+
+          <div class="front-copy">
+            <p class="card-kicker">NUIT DE L’INFO <span aria-hidden="true">/</span> BRANDAK</p>
+            <h1 id="profileName"></h1>
+            <p class="profile-role" id="profileRole"></p>
+            <p class="profile-description" id="profileDescription"></p>
+          </div>
+          <span class="front-edition" aria-hidden="true">CARTE NUMÉRIQUE <span>·</span> 01</span>
+          <div class="eclipse-sweep" aria-hidden="true">
+            <span class="eclipse-light"></span>
+            <svg class="eclipse-moon" viewBox="0 0 40 40"><path d="M27.8 5.4a14.7 14.7 0 1 0 7.1 23.2A16 16 0 0 1 27.8 5.4Z"/><path class="moon-star" d="m12 8 .9 2.5 2.5.9-2.5.9L12 15l-.9-2.7-2.7-.9 2.7-.9L12 8Zm17 18 .7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"/></svg>
+          </div>
+          <button class="flip-hit-area" id="flipToBack" type="button" aria-label="Afficher le verso de la carte"></button>
+        </article>
+
+        <article class="card-face card-back" id="cardBack" aria-label="Verso de la carte" aria-hidden="true" inert>
+          <div class="back-topline"><span>BRANDAK <i aria-hidden="true">·</i> COORDONNÉES</span><span class="back-page-mark"><svg class="back-moon" viewBox="0 0 40 40" aria-hidden="true"><path d="M27.8 5.4a14.7 14.7 0 1 0 7.1 23.2A16 16 0 0 1 27.8 5.4Z"/></svg>02 / 02</span></div>
+          <div class="back-layout">
+            <div class="back-main">
+              <div class="back-heading">
+                <p class="back-kicker">UNE QUESTION, UNE IDÉE, UN PROJET&nbsp;?</p>
+                <h2>Restons en contact<span>.</span></h2>
+              </div>
+
+              <div class="contact-links" id="contactLinks">
+                <a class="contact-link" id="emailLink" target="_blank" rel="noopener noreferrer">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z"/><path d="m4 7 8 6 8-6"/></svg>
+                  </span>
+                  <span class="contact-copy"><span class="contact-label">E-MAIL</span><span class="contact-value" id="emailValue"></span></span>
+                  <span class="contact-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="contact-link" id="phoneLink" target="_blank" rel="noopener noreferrer">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M7.1 3.8 4.7 5.2c-.9.5-1.3 1.5-.9 2.5 2.2 5.5 6.6 9.9 12.1 12.1 1 .4 2 0 2.5-.9l1.4-2.4-4.1-2.8-2 2c-2.8-1.3-4.1-2.6-5.4-5.4l2-2z"/></svg>
+                  </span>
+                  <span class="contact-copy"><span class="contact-label">TÉLÉPHONE</span><span class="contact-value" id="phoneValue"></span></span>
+                  <span class="contact-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <div class="social-block">
+                <span class="social-heading">PROFILS EN LIGNE</span>
+                <div class="social-list" id="socialLinks" aria-label="Réseaux sociaux">
+                  <!-- Les icônes recolorables du pack remplaceront les SVG de démonstration. -->
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-block">
+              <a class="qr-link" id="qrLink" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir cette carte dans un nouvel onglet">
+                <!-- ASSET BRANDAK : placez ici le QR exporté pour l’URL publique de cette carte. -->
+                <img class="qr-image" id="qrImage" alt="QR code vers cette carte" hidden>
+                <span class="qr-fallback" id="qrFallback" aria-hidden="true"><span class="qr-corner qr-corner-a"></span><span class="qr-corner qr-corner-b"></span><span class="qr-corner qr-corner-c"></span><span class="qr-fallback-center">QR</span></span>
+              </a>
+              <span class="qr-caption">SCANNEZ<br>POUR OUVRIR</span>
+            </div>
+          </div>
+
+          <button class="flip-hit-area" id="flipToFront" type="button" aria-label="Afficher le recto de la carte" disabled></button>
+        </article>
+
+        <div class="card-glare" aria-hidden="true"></div>
+      </div>
+      <span class="sr-only" id="cardState" role="status" aria-live="polite">RECTO</span>
+    </main>
+      <aside class="settings-panel" id="settingsPanel" aria-labelledby="settingsTitle">
+        <div class="settings-heading">
+          <div>
+            <p class="settings-eyebrow">BRANDAK STUDIO <span aria-hidden="true">/</span> ÉDITION</p>
+            <h2 id="settingsTitle">Personnaliser la carte</h2>
+          </div>
+          <span class="settings-spark" aria-hidden="true">✦</span>
+        </div>
+
+        <form id="settingsForm" class="settings-form">
+          <details class="settings-group" open>
+            <summary>Profil <span>01</span></summary>
+            <div class="settings-fields">
+              <label>Nom affiché<input id="editName" name="name" autocomplete="name" maxlength="48"></label>
+              <label>Rôle<input id="editRole" name="role" maxlength="44"></label>
+              <label>Présentation<textarea id="editDescription" name="description" rows="3" maxlength="130"></textarea></label>
+              <label>Portrait<input id="editPhoto" name="photo" type="file" accept="image/*"></label>
+              <p class="field-help">L’image reste enregistrée dans ce navigateur.</p>
+            </div>
+          </details>
+
+          <details class="settings-group" open>
+            <summary>Coordonnées <span>02</span></summary>
+            <div class="settings-fields">
+              <label>E-mail<input id="editEmail" name="email" type="email" autocomplete="email"></label>
+              <label>Téléphone<input id="editPhone" name="phone" type="tel" autocomplete="tel"></label>
+              <label>URL publique de la carte<input id="editCardUrl" name="cardUrl" type="url" placeholder="Laisser vide pour utiliser cette page"></label>
+              <p class="field-help">Cette adresse est encodée dans le QR du verso.</p>
+            </div>
+          </details>
+
+          <details class="settings-group">
+            <summary>Réseaux sociaux <span>03</span></summary>
+            <div class="settings-fields">
+              <label>LinkedIn<input data-social-network="linkedin" type="url" placeholder="https://linkedin.com/in/…"></label>
+              <label>GitHub<input data-social-network="github" type="url" placeholder="https://github.com/…"></label>
+              <label>Instagram<input data-social-network="instagram" type="url" placeholder="https://instagram.com/…"></label>
+              <label>X<input data-social-network="x" type="url" placeholder="https://x.com/…"></label>
+            </div>
+          </details>
+
+          <details class="settings-group">
+            <summary>Palette <span>04</span></summary>
+            <div class="settings-fields color-fields">
+              <label>Bleu nuit<input id="editBrand" type="color" aria-label="Couleur principale"></label>
+              <label>Bleu secondaire<input id="editBrandDeep" type="color" aria-label="Couleur bleu secondaire"></label>
+              <label>Or lunaire<input id="editAccent" type="color" aria-label="Couleur accent"></label>
+            </div>
+          </details>
+
+          <div class="settings-actions">
+            <button class="reset-button" id="resetSettings" type="button">Réinitialiser</button>
+            <span class="save-state" id="saveState" role="status" aria-live="polite">Modifications enregistrées ici</span>
+          </div>
+        </form>
+      </aside>
+    </div>
+
+    <button class="settings-toggle" id="toggleSettings" type="button" aria-controls="settingsPanel" aria-expanded="true" aria-label="Masquer les réglages">
+      <svg class="settings-gear" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.2 13.7 1.1.8-1.6 2.8-1.3-.6a7.7 7.7 0 0 1-1.5.9l-.2 1.4h-3.3l-.2-1.4a7.7 7.7 0 0 1-1.5-.9l-1.3.6-1.6-2.8 1.1-.8a7 7 0 0 1 0-1.8l-1.1-.8 1.6-2.8 1.3.6a7.7 7.7 0 0 1 1.5-.9l.2-1.4h3.3l.2 1.4a7.7 7.7 0 0 1 1.5.9l1.3-.6 1.6 2.8-1.1.8a7 7 0 0 1 0 1.8Z"/></svg>
+    </button>
+  </body>
+</html>
